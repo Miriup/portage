@@ -46,7 +46,10 @@ DEPRECATED_PROFILE_FILE = f"{PROFILE_PATH}/deprecated"
 # variables used with targetroot (these need to be absolute, but not
 # have a leading '/' since they are used directly with os.path.join on EROOT)
 VDB_PATH = "var/db/pkg"
-CACHE_PATH = "var/cache/edb"
+# Cache path for installed package metadata
+# Can be overridden via PORTAGE_CACHE_PATH environment variable
+# to support read-only VDB scenarios (e.g., user namespaces)
+CACHE_PATH = os.environ.get("PORTAGE_CACHE_PATH", "var/cache/edb")
 PRIVATE_PATH = "var/lib/portage"
 WORLD_FILE = f"{PRIVATE_PATH}/world"
 WORLD_SETS_FILE = f"{PRIVATE_PATH}/world_sets"
